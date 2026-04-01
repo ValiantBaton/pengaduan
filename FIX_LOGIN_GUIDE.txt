@@ -1,0 +1,106 @@
+🔐 PANDUAN FIX LOGIN & DEBUG
+=============================================
+
+JIKA TIDAK BISA LOGIN, IKUTI LANGKAH INI:
+
+STEP 1: DEBUG LOGIN
+=============================================
+Buka URL ini di browser:
+http://localhost/pengaduan/debug_login.php
+
+Script ini akan:
+✅ Check koneksi database
+✅ Check tabel admin
+✅ Cek password hash
+✅ Test password verify
+✅ BUAT ADMIN BARU OTOMATIS
+✅ Tampilkan informasi login
+
+Tunggu sampai melihat ✅ berhasil di semua step.
+
+
+STEP 2: COBA LOGIN
+=============================================
+Buka halaman login:
+http://localhost/pengaduan/auth/login.php
+
+CARA 1 - Manual Login:
+- Username: admin_sekolah
+- Password: admin123
+- Klik "Login"
+
+CARA 2 - Quick Login (jika manual tidak bisa):
+- Klik tombol "⚡ Quick Login (admin123)"
+- Script otomatis isi username & password
+
+
+STEP 3: AKSES DASHBOARD
+=============================================
+Jika berhasil login, akan redirect ke:
+http://localhost/pengaduan/admin/dashboard.php
+
+Di sini Anda bisa:
+- Lihat statistik pengaduan
+- Filter pengaduan
+- Lihat detail pengaduan
+- Tambah feedback
+- Update status
+
+
+TROUBLESHOOTING
+=============================================
+
+❌ Masih tidak bisa login?
+→ Buka debug_login.php lagi
+→ Scroll down ke "COBA LOGIN LANGSUNG"
+→ Klik tombol "🔐 COBA LOGIN LANGSUNG"
+
+
+❌ Database error?
+→ Check bahwa XAMPP sudah running
+→ Check MySQL sudah on
+→ Buka debug_login.php untuk cek detail error
+
+
+❌ Error di debug_login.php?
+→ Lihat error message apa
+→ Check koneksi MySQL
+→ Restart XAMPP jika perlu
+
+
+FILES YANG SUDAH DI-UPDATE
+=============================================
+✅ auth/login.php - Updated dengan debug & quick login
+✅ debug_login.php - Created untuk debug lengkap
+✅ database/pengaduan_fixed.sql - Database baru
+
+
+AKUN LOGIN YANG BERFUNGSI
+=============================================
+Username: admin_sekolah
+Password: admin123
+
+Jika tidak bisa, buka debug_login.php untuk create akun baru.
+
+
+INFORMASI PENTING
+=============================================
+1. Database: pengaduan_sekolah
+2. User MySQL: root (no password)
+3. Host: localhost
+
+Jika setting berbeda, update di:
+- debug_login.php (line 29)
+- auth/login.php (line 87)
+- config/koneksi.php
+
+
+PASTIKAN
+=============================================
+✅ XAMPP running
+✅ Apache ON
+✅ MySQL ON
+✅ Database sudah import
+✅ Password: admin123 (BENAR)
+
+Semoga berhasil! 🚀

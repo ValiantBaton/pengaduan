@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERD - Sistem Pengaduan Sarana Sekolah</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .diagram-section {
+            background: #f3f4f6;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .info-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #0f766e;
+        }
+        
+        .info-card h3 {
+            color: #0f766e;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .info-card p {
+            color: #333;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        
+        .table-section {
+            margin-top: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        th {
+            background: #0f766e;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        tr:hover {
+            background: #f9fafb;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .footer {
+            background: #f3f4f6;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #14b8a6;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-right: 5px;
+        }
+        
+        .section-title {
+            font-size: 1.5em;
+            color: #0f766e;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Entity Relationship Diagram</h1>
+            <p>Sistem Pengaduan Sarana Sekolah</p>
+        </div>
+        
+        <div class="content">
+            <div class="diagram-section">
+                <h2 class="section-title">Diagram ERD Lengkap</h2>
+                <div class="mermaid">
+erDiagram
+    ADMIN ||--o{ PENGADUAN : "proses"
+    ADMIN ||--o{ FEEDBACK : "buat"
+    SISWA ||--o{ PENGADUAN : "buat"
+    PENGADUAN ||--o{ FEEDBACK : "terima"
+
+    ADMIN {
+        int id_admin PK
+        string username UK
+        string password
+        string nama_admin
+        string email UK
+        datetime tanggal_dibuat
+    }
+
+    SISWA {
+        int id_siswa PK
+        string nisn UK
+        string nama_siswa
+        string kelas
+        datetime tanggal_dibuat
+    }
+
+    PENGADUAN {
+        int id_pengaduan PK
+        string no_pengaduan UK
+        string nisn FK
+        string nama_siswa
+        string kelas
+        string kategori
+        text deskripsi
+        enum status "Baru/Diproses/Selesai"
+        datetime tanggal_pengaduan
+        datetime tanggal_diproses
+        datetime tanggal_selesai
+        int id_admin FK
+    }
+
+    FEEDBACK {
+        int id_feedback PK
+        int id_pengaduan FK
+        int id_admin FK
+        text deskripsi_tindakan
+        date estimasi_selesai
+        text catatan_progress
+        datetime tanggal_feedback
+    }
+                </div>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>👨‍💼 ADMIN</h3>
+                    <p>Menyimpan data admin/pengelola sistem dengan kredensial login yang aman.</p>
+                </div>
+                <div class="info-card">
+                    <h3>👨‍🎓 SISWA</h3>
+                    <p>Data siswa terdaftar dengan NISN sebagai identitas unik nasional.</p>
+                </div>
+                <div class="info-card">
+                    <h3>📋 PENGADUAN</h3>
+                    <p>Laporan pengaduan/keluhan sarana sekolah dengan tracking status.</p>
+                </div>
+                <div class="info-card">
+                    <h3>💬 FEEDBACK</h3>
+                    <p>Tindakan dan progress pengaduan dari admin dengan estimasi selesai.</p>
+                </div>
+            </div>
+            
+            <div class="table-section">
+                <h2 class="section-title">📌 Relasi Antar Tabel</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tabel Asal</th>
+                            <th>Tabel Tujuan</th>
+                            <th>Jenis Relasi</th>
+                            <th>Deskripsi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge">SISWA</span></td>
+                            <td><span class="badge">PENGADUAN</span></td>
+                            <td>1-to-Many</td>
+                            <td>1 siswa bisa membuat banyak pengaduan</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge">ADMIN</span></td>
+                            <td><span class="badge">PENGADUAN</span></td>
+                            <td>1-to-Many</td>
+                            <td>1 admin bisa memproses banyak pengaduan</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge">ADMIN</span></td>
+                            <td><span class="badge">FEEDBACK</span></td>
+                            <td>1-to-Many</td>
+                            <td>1 admin bisa membuat banyak feedback</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge">PENGADUAN</span></td>
+                            <td><span class="badge">FEEDBACK</span></td>
+                            <td>1-to-Many</td>
+                            <td>1 pengaduan bisa menerima banyak feedback</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="table-section">
+                <h2 class="section-title">🔐 Constraint & Rule</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Constraint</th>
+                            <th>Tabel</th>
+                            <th>Deskripsi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge">PRIMARY KEY</span></td>
+                            <td>Semua</td>
+                            <td>Setiap tabel memiliki PK unik dengan auto increment</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge">UNIQUE</span></td>
+                            <td>Admin, Siswa</td>
+                            <td>username, email admin; NISN siswa; no_pengaduan</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge">FOREIGN KEY</span></td>
+                            <td>Pengaduan, Feedback</td>
+                            <td>Relasi antar tabel terjaga dengan constraint</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge">ON DELETE CASCADE</span></td>
+                            <td>Feedback</td>
+                            <td>Jika pengaduan dihapus, feedback ikut terhapus</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge">ON DELETE RESTRICT</span></td>
+                            <td>Pengaduan</td>
+                            <td>Siswa tidak bisa dihapus selama ada pengaduan</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge">ON DELETE SET NULL</span></td>
+                            <td>Pengaduan</td>
+                            <td>Jika admin dihapus, id_admin pengaduan jadi NULL</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>✅ Database: pengaduan_sekolah | Engine: InnoDB | Charset: utf8mb4</p>
+            <p>Dibuat: 9 Februari 2026</p>
+        </div>
+    </div>
+    
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+</body>
+</html>

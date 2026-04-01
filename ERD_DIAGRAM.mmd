@@ -1,0 +1,47 @@
+erDiagram
+    ADMIN ||--o{ PENGADUAN : "proses"
+    ADMIN ||--o{ FEEDBACK : "buat"
+    SISWA ||--o{ PENGADUAN : "buat"
+    PENGADUAN ||--o{ FEEDBACK : "terima"
+
+    ADMIN {
+        int id_admin PK
+        string username UK
+        string password
+        string nama_admin
+        string email UK
+        datetime tanggal_dibuat
+    }
+
+    SISWA {
+        int id_siswa PK
+        string nisn UK
+        string nama_siswa
+        string kelas
+        datetime tanggal_dibuat
+    }
+
+    PENGADUAN {
+        int id_pengaduan PK
+        string no_pengaduan UK
+        string nisn FK
+        string nama_siswa
+        string kelas
+        string kategori
+        text deskripsi
+        enum status "Baru/Diproses/Selesai"
+        datetime tanggal_pengaduan
+        datetime tanggal_diproses
+        datetime tanggal_selesai
+        int id_admin FK
+    }
+
+    FEEDBACK {
+        int id_feedback PK
+        int id_pengaduan FK
+        int id_admin FK
+        text deskripsi_tindakan
+        date estimasi_selesai
+        text catatan_progress
+        datetime tanggal_feedback
+    }
